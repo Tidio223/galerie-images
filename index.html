@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie de Produits</title>
+  <style>
+    /* ===== Variables de thème ===== */
+    :root {
+      --bg: #f4f4f4;
+      --card-bg: #ffffff;
+      --text: #222;
+      --accent: #4f46e5;
+    }
+
+    body.dark {
+      --bg: #111827;
+      --card-bg: #1f2933;
+      --text: #f9fafb;
+      --accent: #22d3ee;
+    }
+
+    /* ===== Base ===== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+    }
+
+    /* ===== Galerie ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transform: translateY(30px);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Galerie de Produits</h1>
+  <button id="themeToggle">🌙 Mode sombre</button>
+</header>
+
+<section class="gallery">
+  <div class="card">
+    <img src="https://picsum.photos/400/300?1" alt="Produit 1">
+    <div class="card-content">
+      <h3>Produit A</h3>
+      <p>Produit de haute qualité.</p>
+      <span class="price">15 000 FCFA</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/300?2" alt="Produit 2">
+    <div class="card-content">
+      <h3>Produit B</h3>
+      <p>Design moderne et élégant.</p>
+      <span class="price">20 000 FCFA</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/300?3" alt="Produit 3">
+    <div class="card-content">
+      <h3>Produit C</h3>
+      <p>Parfait pour un usage quotidien.</p>
+      <span class="price">12 000 FCFA</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ===== Basculement thème ===== */
+  const btn = document.getElementById("themeToggle");
+  btn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    btn.textContent = document.body.classList.contains("dark")
+      ? "☀️ Mode clair"
+      : "🌙 Mode sombre";
+  });
+
+  /* ===== Animation apparition progressive ===== */
+  const cards = document.querySelectorAll(".card");
+  cards.forEach((card, index) => {
+    setTimeout(() => {
+      card.classList.add("show");
+    }, index * 200);
+  });
+</script>
+
+</body>
+</html>
